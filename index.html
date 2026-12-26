@@ -47,6 +47,7 @@ main{background:linear-gradient(#151b45,#232a66 30%,#4a3a72 62%,#a85f6d 85%,#e99
 @keyframes shine{to{background-position:-200% 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pan,.glow,.btn,.down,.baton,#sound.playing{animation:none}#snow{display:none}}
+#lyrics{margin:auto;box-sizing:border-box;width:min(92vw,30rem);max-height:88vh;overflow-y:auto;overscroll-behavior:contain;padding:2rem 1.4rem;border:1px solid rgba(255,235,200,.45);border-radius:18px;background:#171d45;color:#fbf3ea;text-align:center;font:inherit}#lyrics::backdrop{background:rgba(8,10,28,.75)}#lyrics h2{margin:0 0 1.6rem;font-size:1.45rem;color:#ffe7ab}#lyrics p{margin:0;white-space:pre-line;line-height:2;word-break:keep-all}#lyrics button{margin-top:1.8rem;font:inherit;color:#3a2410;background:linear-gradient(135deg,#ffe7ab,#f4b45a);border:0;border-radius:99px;padding:.5rem 2rem;cursor:pointer}
 .dl{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-top:3rem;color:#fff3dc;text-decoration:none;font-size:.95rem;position:relative;z-index:6}.dl span{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;font-size:1.9rem;line-height:1;color:#3a2410;background:linear-gradient(135deg,#ffe7ab,#f4b45a)}
 </style>
 </head>
@@ -97,7 +98,7 @@ main{background:linear-gradient(#151b45,#232a66 30%,#4a3a72 62%,#a85f6d 85%,#e99
     <a class="dl" href="music.mp3" download="우리의 모든 날들.mp3"><span aria-hidden="true">↓</span>노래 다운로드</a>
     <div class="links">
       <button type="button" id="again">처음으로</button>
-      <a href="https://youtu.be/LHdHw8ekz9I" target="_blank" rel="noopener">유튜브에서 노래 듣기</a>
+      <button type="button" id="lyricsBtn">♪ 노래 가사 보기</button>
     </div>
   </article>
 </main>
@@ -133,6 +134,74 @@ for(let i=0;i<90;i++)flakes.push({x:Math.random(),y:Math.random(),r:.8+Math.rand
   }
   requestAnimationFrame(draw);
 })();
+</script>
+<dialog id="lyrics" aria-labelledby="lyricsTitle">
+  <h2 id="lyricsTitle">우리의 모든 날들</h2>
+  <p>어느새 거리엔 불빛이 켜지고
+차가운 바람이 옷깃을 스치네
+달력의 마지막 한 장을 보다가
+함께한 얼굴들을 떠올려 보네
+
+웃었던 날도 눈물 났던 날도
+돌아보면 모두 우리의 시간
+미처 전하지 못했던 마음을
+오늘은 전하고 싶어
+
+참 고마웠어요
+함께한 모든 날
+그대가 있어서
+따뜻했던 순간들
+
+다가올 내일도
+그대의 모든 날에
+작은 행복들이
+소리 없이 피어나기를
+
+뜻대로 되지 않던 수많은 날과
+말없이 견뎌야 했던 순간들
+아무도 몰랐던 그대의 하루를
+오늘만큼은 안아주고 싶어
+
+이루지 못한 꿈이 남아 있어도
+너무 아쉬워하지는 말아요
+우리에게 아직 오지 않은
+수많은 날이 있으니
+
+참 고마웠어요
+함께한 모든 날
+그대가 있어서
+따뜻했던 순간들
+
+다가올 내일도
+그대의 모든 날에
+작은 행복들이
+소리 없이 피어나기를
+
+시간은 우리 곁을 지나가지만
+함께 웃던 기억은 남아 있으니
+다시 새로운 계절이 찾아오면
+우리 더 많이 웃기로 해요
+
+참 고마웠어요
+함께한 모든 날
+평범했던 하루도
+소중했던 우리의 시간
+
+다가올 내일도
+그대의 모든 날에
+오래 기다려 온
+아름다운 봄이 찾아오기를
+
+한 해의 끝에서
+그대의 행복을 빌어요
+다가오는 모든 날
+부디 따뜻하기를</p>
+  <button type="button" id="lyricsClose">닫기</button>
+</dialog>
+<script>
+(function(){var d=document.getElementById('lyrics');
+document.getElementById('lyricsBtn').onclick=function(){d.showModal();d.scrollTop=0};
+document.getElementById('lyricsClose').onclick=function(){d.close()};})();
 </script>
 </body>
 </html>
