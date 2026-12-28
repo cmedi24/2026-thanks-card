@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026년 한 해, 참 고마웠어요">
+<meta property="og:description" content="새동네가 보내는 연말 인사">
+<meta property="og:image" content="https://cmedi24.github.io/2026-thanks-card/v2/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <title>2026년 한 해, 참 고마웠어요</title>
 <meta name="claude:search" content="눈 내리는 겨울 마을에서 말과 양이 금빛 바통을 주고받는 연말 감사카드입니다. 편지 열기를 누르면 음악이 흐르고, 아래로 내리며 감사 편지를 읽을 수 있습니다. 연하장, 새해 카드로도 쓸 수 있습니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -146,8 +152,8 @@ main{background:linear-gradient(#151b45,#232a66 30%,#4a3a72 62%,#a85f6d 85%,#e99
 </style>
 <script>
 (function(){
-var url='https://cmedi24.github.io/2026-thanks-card/v2/',
-    text='새동네가 보내는 새해 인사예요. 눌러서 열어 보세요.',
+var url='https://cmedi24.github.io/2026-thanks-card/v2/?v=4',
+    text='새동네가 보내는 연말 인사예요. 눌러서 열어 보세요.',
     btn=document.getElementById('plane'),out=document.getElementById('sent');
 function done(){out.textContent='주소를 복사했어요. 채팅방에 붙여넣어 주세요.'}
 function manual(){window.prompt('아래 주소를 길게 눌러 복사해 주세요.',url)}
@@ -165,7 +171,7 @@ btn.addEventListener('click',function(){
   out.textContent='';
   btn.classList.remove('fly');void btn.offsetWidth;btn.classList.add('fly');
   if(navigator.share){
-    navigator.share({title:'2027년 새해 인사',text:text,url:url}).then(
+    navigator.share({title:'2026년 연말 인사',text:text,url:url}).then(
       function(){out.textContent='마음이 잘 날아갔어요.'},
       function(e){if(e&&e.name!=='AbortError')copy()});
   }else copy();
