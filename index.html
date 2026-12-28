@@ -112,6 +112,59 @@ main{background:linear-gradient(#151b45,#232a66 30%,#4a3a72 62%,#a85f6d 85%,#e99
       <div class="luck-hint">복주머니를 눌러 보세요</div>
       <div class="luck-msg" id="luckMsg" role="status"></div>
     </div>
+      <div class="send">
+        <button type="button" id="plane">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M5 22 43 6 33 41 22 31z" fill="#fffaf0"/>
+            <path d="M22 31 43 6 17 27l1 13z" fill="#f1ddb0"/>
+          </svg>
+          <span>마음 전하기</span>
+        </button>
+        <p id="sent" role="status"></p>
+      </div>
+<style id="sharefx">
+.send{margin:1.6rem 0 0;text-align:center}
+#plane{display:inline-flex;align-items:center;gap:.55rem;padding:.75rem 1.3rem;border:1px solid rgba(255,231,171,.6);border-radius:999px;background:rgba(32,24,60,.55);color:#fff3c9;font:inherit;font-size:1rem;cursor:pointer}
+#plane svg{width:26px;height:26px}
+#plane.fly svg{animation:fly 1.5s ease-in-out}
+#sent{min-height:1.8em;margin:.7rem 0 0;font-size:.9rem;color:#fff3c9}
+@keyframes fly{
+  0%{transform:none;opacity:1}
+  55%{transform:translate(130px,-90px) rotate(8deg) scale(.6);opacity:0}
+  56%{transform:translate(-30px,18px);opacity:0}
+  100%{transform:none;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){#plane.fly svg{animation:none}}
+</style>
+<script>
+(function(){
+var url='https://cmedi24.github.io/2026-thanks-card/',
+    text='고마운 마음을 담은 연말 카드예요. 눌러서 열어 보세요.',
+    btn=document.getElementById('plane'),out=document.getElementById('sent');
+function done(){out.textContent='주소를 복사했어요. 채팅방에 붙여넣어 주세요.'}
+function manual(){window.prompt('아래 주소를 길게 눌러 복사해 주세요.',url)}
+function oldCopy(){
+  var t=document.createElement('textarea');t.value=text+'\n'+url;
+  t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  t.remove();ok?done():manual();
+}
+function copy(){
+  if(navigator.clipboard)navigator.clipboard.writeText(text+'\n'+url).then(done,oldCopy);
+  else oldCopy();
+}
+btn.addEventListener('click',function(){
+  out.textContent='';
+  btn.classList.remove('fly');void btn.offsetWidth;btn.classList.add('fly');
+  if(navigator.share){
+    navigator.share({title:'2026년 한 해, 참 고마웠어요',text:text,url:url}).then(
+      function(){out.textContent='마음이 잘 날아갔어요.'},
+      function(e){if(e&&e.name!=='AbortError')copy()});
+  }else copy();
+});
+})();
+</script>
+
     <div class="links">
       <button type="button" id="again">처음으로</button>
       <button type="button" id="lyricsBtn">♪ 노래 가사 보기</button>
