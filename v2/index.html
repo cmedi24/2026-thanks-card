@@ -340,7 +340,7 @@ function lay(){
   for(var y=60,i=0;y<stop;y+=62,i++){
     var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),left=i%2;
     s.setAttribute('viewBox','0 0 15 18');s.innerHTML=y<split?HORSE:SHEEP;
-    s.style.top=y+'px';s.style.left=(col+(left?0:13))+'px';s.style.rotate=(180+(left?8:-8))+'deg';
+    s.style.top=y+'px';s.style.left=(col+(left?0:13))+'px';s.style.rotate=((y<split?0:180)+(left?8:-8))+'deg';
     box.appendChild(s);list.push({el:s,y:y});
   }
   step();
