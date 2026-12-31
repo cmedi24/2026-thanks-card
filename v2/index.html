@@ -407,5 +407,19 @@ btn.addEventListener('click',function(){
 btn.addEventListener('animationend',function(){btn.classList.remove('pop')});
 })();
 </script>
+<style>.gift{margin:.4rem 0 0;font-size:.85rem;color:#fff3c9;opacity:.85}</style>
+<script id="giftfx">
+(function(){
+var b=document.getElementById('pouch'),given=false;
+b.addEventListener('click',function(){
+  if(given)return;given=true;
+  var a=document.createElement('a');
+  a.href='/2026-thanks-card/music.mp3';a.download='우리의 모든 날들.mp3';
+  document.body.appendChild(a);a.click();a.remove();
+  var n=document.createElement('p');n.className='gift';n.textContent='노래 선물도 함께 담아 드려요 ♪';
+  document.getElementById('luckMsg').after(n);
+});
+})();
+</script>
 </body>
 </html>
