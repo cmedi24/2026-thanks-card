@@ -98,5 +98,45 @@ if(!bg.paused)done();
 paint();
 })();
 </script>
+<style>
+#home,#bonus,#first,#star img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#home,#bonus,#first{touch-action:none}
+.found{animation:found .9s ease-out}
+@keyframes found{0%{filter:none}30%{filter:brightness(1.8) drop-shadow(0 0 22px #fff3c9)}100%{filter:none}}
+#home.found{background:radial-gradient(circle,rgba(255,243,201,.75),transparent 70%)}
+</style>
+<script id="treasure">
+(function(){
+var HOLD=3000;
+var gifts={home:['star.mp3','아무도 모르는 별.mp3'],bonus:['bonus.mp3','Analog Youth.mp3'],first:['hidden.mp3','아무도 모르는 별 (또 하나).mp3']};
+var timer=0,ready=null,swallow=false;
+function cancel(){clearTimeout(timer);ready=null}
+Object.keys(gifts).forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener('pointerdown',function(e){
+    cancel();swallow=false;
+    if(e.button)return;
+    timer=setTimeout(function(){
+      ready=id;swallow=true;
+      el.classList.remove('found');void el.offsetWidth;el.classList.add('found');
+      if(navigator.vibrate)navigator.vibrate(60);
+    },HOLD);
+  });
+  el.addEventListener('pointerup',function(){
+    clearTimeout(timer);
+    if(ready!==id)return;
+    ready=null;
+    var a=document.createElement('a');a.href=gifts[id][0];a.download=gifts[id][1];
+    document.body.appendChild(a);a.click();a.remove();
+  });
+  el.addEventListener('pointercancel',cancel);
+  el.addEventListener('pointerleave',cancel);
+  el.addEventListener('contextmenu',function(e){e.preventDefault()});
+});
+document.addEventListener('click',function(e){
+  if(swallow&&e.target.closest&&e.target.closest('#home,#bonus,#first')){swallow=false;e.stopPropagation();e.preventDefault()}
+},true);
+})();
+</script>
 </body>
 </html>
